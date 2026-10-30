@@ -161,3 +161,33 @@ Escrita: PUT da vitrine com lista de inventories **da mesma company**.
 ## Issue
 
 [ControleOnline/app-community#1251](https://github.com/ControleOnline/app-community/issues/1251)
+
+
+## MCP vs Integração (regra de arquitetura)
+
+O **MCP não consulta marketplaces diretamente** (Mercado Livre, Shopee, Amazon, Magalu, etc.).
+
+| Camada | Responsabilidade |
+|--------|------------------|
+| **Integração HTTP** (`api-platform-integration`) | OAuth, import de produtos/pedidos, push de estoque, webhooks → grava **local** |
+| **Domínio local** | `Product`, `ProductInventory`, `Order`, ExtraData com ids do marketplace, Vitrine↔Depósito |
+| **MCP** | Lê/escreve **apenas** dados locais (produtos, estoques, pedidos) já vinculados aos números do canal |
+
+Fluxo:
+
+```mermaid
+flowchart LR
+  MP[Marketplace API] -->|sync integration-only| LOC[Product / Inventory / Order]
+  LOC --> MCP[MCP tools]
+  MCP -.->|proibido| MP
+```
+
+Exemplos MCP legítimos:
+- `query_business_data` dataset `products` / `inventory` / `orders`
+- `mercadolivre_status` (só Config local + endpoints de integração informativos)
+- `mercadolivre_get_item` → produto **local** pelo id ExtraData `MercadoLivre`
+- `mercadolivre_search_orders` → pedidos **locais** `app=MercadoLivre`
+
+Import remoto continua em:
+- `POST /marketplace/integrations/mercadolivre/products/import`
+- `POST /marketplace/integrations/mercadolivre/orders/import`
