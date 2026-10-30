@@ -4,3 +4,4 @@
 * [Template de submódulo](Template-Home-Submodulo)
 * [Documentação para clientes](https://ajuda.controleonline.com/)
 * [README](README)
+* [Vitrine ↔ Depósitos / marketplaces](Vitrine-Depositos-Marketplaces)

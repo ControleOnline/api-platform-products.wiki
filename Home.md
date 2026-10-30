@@ -45,6 +45,12 @@ Home base da wiki tecnica do submodulo `api-platform-products`.
 4. links para a wiki principal e para a wiki complementar
 5. contratos, integracoes e troubleshooting do proprio modulo
 
+
+
+### Documentação de domínio
+
+- [Vitrine ↔ Depósitos / marketplaces](Vitrine-Depositos-Marketplaces)
+
 ## Contexto
 
 Esta pagina deve ser a porta de entrada do modulo. Quando o modulo precisar de detalhe funcional, a documentacao continua nesta wiki e nao no AGENTS.md.
